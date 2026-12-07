@@ -50,3 +50,9 @@ article h3 { color: var(--cyan); }
 .contact-grid article { display: flex; flex-direction: column; align-items: flex-start; }
 .contact-grid .button { margin-top: auto; }
 @media (max-width: 48rem) { .grid { grid-template-columns: 1fr; } }
+
+.masthead { padding-block: clamp(.9rem, 2.5vw, 1.7rem); text-align: center; }
+.masthead a { display: inline-block; width: min(100%, 36rem); vertical-align: top; }
+.masthead img { display: block; width: 100%; height: auto; border-radius: .45rem; }
+.masthead p { margin: .4rem auto 0; color: var(--muted); font: 600 clamp(.82rem, 2.6vw, 1.02rem)/1.5 var(--display); }
+.masthead p span { color: var(--cyan); white-space: nowrap; }
