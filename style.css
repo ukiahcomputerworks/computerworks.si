@@ -108,10 +108,37 @@ header .bar { justify-content: center; min-height: 0; }
 .inquiry-form textarea { resize: vertical; }
 .inquiry-form .button { justify-self: start; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .inquiry-form :is(input, textarea, button):focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
-.testing-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-left: 1.6rem; }
-.testing-steps li { padding: clamp(.9rem, 2vw, 1.4rem); background: var(--panel); border: 1px solid var(--line); border-radius: .65rem; }
-.testing-steps li::marker { color: var(--cyan); font-weight: 700; }
-.testing-steps h3 { color: var(--cyan); }
 main section > ul:not(.service-details) { max-width: 69ch; color: var(--muted); padding-left: 1.3rem; }
 main section > ul:not(.service-details) > li + li { margin-top: .35rem; }
 @media (max-width: 44rem) { .testing-steps { grid-template-columns: 1fr; } }
+.test-showcase__steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.test-step { display: flex; flex-direction: column; gap: .8rem; min-width: 0; padding: clamp(.85rem, 2.4vw, 1.5rem); background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; }
+.test-step h3 { margin: 0; line-height: 1.4; }
+.test-step > p { margin: 0; font-size: .95rem; }
+.step-number { display: inline-block; margin-right: .4rem; padding: .18rem .45rem; border: 1px solid #26737c; border-radius: .35rem; background: #102a36; color: #00e5ff; font-size: .75rem; white-space: nowrap; }
+.test-artifact { flex: 1; min-width: 0; margin: 0; padding: clamp(.75rem, 1.6vw, 1rem); background: #0b0814; border: 1px solid var(--line); border-radius: .6rem; font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.test-artifact figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem .65rem; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
+.test-artifact figcaption span { color: var(--muted); font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; }
+.artifact-details { display: grid; gap: .7rem; margin: .75rem 0 0; }
+.artifact-details dt { color: var(--muted); font-weight: 700; }
+.artifact-details dd { margin: .25rem 0 0; }
+.artifact-metrics > div { border-left: 2px solid var(--line); padding-left: .65rem; }
+.artifact-metrics > div:last-child { border-color: #2dd4bf; }
+.artifact-metrics dd strong { color: #2dd4bf; font-size: 1.15em; font-variant-numeric: tabular-nums; }
+.artifact-badge { display: inline-flex; align-items: center; gap: .3rem; max-width: 100%; padding: .18rem .45rem; border: 1px solid; border-radius: .35rem; font-size: .75rem; font-weight: 700; }
+.artifact-badge.is-verified { background: #10352e; border-color: #2f6958; color: #a3efd0; }
+.artifact-badge.is-excluded { background: #352430; border-color: #65414f; color: #ffd1d8; }
+.artifact-badge.is-high { background: #392813; border-color: #795124; color: #ffda91; }
+.artifact-badge svg { width: .9rem; height: .9rem; flex: 0 0 auto; }
+.artifact-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.artifact-tags li { max-width: 100%; padding: .22rem .45rem; border: 1px solid #375058; border-radius: .35rem; background: #14252e; }
+.artifact-tags.exclusions li { border-color: #4e4357; background: #241e30; }
+.artifact-status { margin-top: .85rem; padding-top: .7rem; border-top: 1px solid var(--line); color: #b3f3e8; font-size: .75rem; }
+.test-artifact .artifact-finding { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .55rem; margin: .75rem 0; color: var(--text); }
+.artifact-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.artifact-table :is(th, td) { padding: .5rem .35rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.artifact-table thead th { color: var(--muted); font-size: .75rem; }
+.artifact-table thead th:last-child { width: 46%; }
+.artifact-table tbody th { font-weight: 500; }
+.test-artifact .artifact-signature { margin: .75rem 0 0; color: var(--muted); font-size: .8rem; }
+@media (max-width: 50rem) { .test-showcase__steps { grid-template-columns: minmax(0, 1fr); } }
