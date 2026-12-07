@@ -45,9 +45,6 @@ p:last-child { margin-bottom: 0; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
 article, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: clamp(1rem, 3vw, 1.75rem); }
 article h3 { color: var(--cyan); }
-.contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.contact-grid article { display: flex; flex-direction: column; align-items: flex-start; }
-.contact-grid .button { margin-top: auto; }
 
 
 .masthead { padding-block: clamp(.65rem, 2vw, 1.15rem); text-align: center; }
@@ -71,3 +68,20 @@ header .bar { justify-content: center; min-height: 0; }
   .actions { align-items: stretch; flex-direction: column; }
   .actions .secondary { align-self: flex-start; padding-block: .35rem; }
 }
+.inquiry { max-width: 45rem; margin: 1.5rem auto 0; }
+.inquiry-form { display: grid; gap: 1rem; }
+.inquiry-form label { display: grid; gap: .35rem; font-weight: 600; }
+.inquiry-form input, .inquiry-form textarea {
+  min-width: 0;
+  width: 100%;
+  padding: .65rem .75rem;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  font: inherit;
+  font-weight: 400;
+}
+.inquiry-form textarea { resize: vertical; }
+.inquiry-form .button { justify-self: start; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.inquiry-form :is(input, textarea, button):focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }

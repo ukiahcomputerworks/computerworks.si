@@ -1,13 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact Matt | ComputerWorks.SI</title><meta name="description" content="Contact Matt at ComputerWorks.SI to discuss a penetration test for your business."><meta name="theme-color" content="#07040f"><link rel="stylesheet" href="../style.css?v=8433d6a"></head>
+<title>Contact Matt | ComputerWorks.SI</title><meta name="description" content="Contact Matt at ComputerWorks.SI to discuss a penetration test for your business."><meta name="theme-color" content="#07040f"><link rel="stylesheet" href="../style.css?v=contact-form"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap masthead"><a href="../"><img src="../computerworks-si-logo.webp" width="1910" height="823" alt="ComputerWorks.SI home"></a><p>Superintelligence is here. <span>Are you ready?</span></p></div><div class="wrap bar"><nav aria-label="Main navigation"><a href="../">Service</a><a aria-current="page" href="../contact/">Contact</a></nav></div></header>
 <main id="main" class="wrap contact">
 <section class="hero"><h1>Request a <span>scoping call</span></h1>
 <p class="lead">Talk with Matt about what prompted the review, which internet-facing systems you want checked, and a testing window that works for your business.</p></section>
-<section class="grid contact-grid" aria-label="Contact options">
-<article><h2>Email Matt</h2><p>Include your company name, what you want reviewed, and a few times you can talk. Please leave passwords, access codes, and client records out of the email.</p><a class="button" href="mailto:matt@computerworks.si?subject=Penetration%20testing%20inquiry">matt@computerworks.si</a></article>
-<article><h2>Call Matt</h2><p>Call to discuss scope, timing, and what you need from the test.</p><a class="button" href="tel:+17073918275">(707) 391-8275</a></article>
+<section class="panel inquiry" aria-labelledby="inquiry-title">
+<h2 id="inquiry-title">Tell us about your request</h2>
+<p id="inquiry-guidance">Include what you want reviewed and when you can talk. Leave passwords, access codes, and client records out of this form.</p>
+<form class="inquiry-form" action="https://formspree.io/f/xrpkbqdl" method="post" aria-describedby="inquiry-guidance">
+  <label for="inquiry-name">Name
+    <input id="inquiry-name" name="name" autocomplete="name" required>
+  </label>
+  <label for="inquiry-email">Work email
+    <input id="inquiry-email" type="email" name="email" autocomplete="email" required>
+  </label>
+  <label for="inquiry-company">Company (optional)
+    <input id="inquiry-company" name="company" autocomplete="organization">
+  </label>
+  <label for="inquiry-message">What would you like reviewed?
+    <textarea id="inquiry-message" name="message" rows="5" required></textarea>
+  </label>
+  <button class="button" type="submit">Send inquiry</button>
+</form>
 </section>
-</main><footer><div class="wrap bar"><span>ComputerWorks.SI · Ukiah, California</span><a href="tel:+17073918275">(707) 391-8275</a></div></footer></body></html>
+</main><footer><div class="wrap bar"><span>ComputerWorks.SI · Ukiah, California</span></div></footer></body></html>
