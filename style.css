@@ -110,7 +110,7 @@ header .bar { justify-content: center; min-height: 0; }
 .inquiry-form :is(input, textarea, button):focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 main section > ul:not(.service-details) { max-width: 69ch; color: var(--muted); padding-left: 1.3rem; }
 main section > ul:not(.service-details) > li + li { margin-top: .35rem; }
-@media (max-width: 44rem) { .testing-steps { grid-template-columns: 1fr; } }
+
 .test-showcase__steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
 .test-step { display: flex; flex-direction: column; gap: .8rem; min-width: 0; padding: clamp(.85rem, 2.4vw, 1.5rem); background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; }
 .test-step h3 { margin: 0; line-height: 1.4; }
