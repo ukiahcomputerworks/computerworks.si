@@ -18,8 +18,8 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 .skip { position: absolute; left: 1rem; top: -5rem; background: var(--background); padding: .5rem 1rem; z-index: 1; }
 .skip:focus { top: 1rem; }
 .wrap { width: min(70rem, calc(100% - clamp(1.25rem, 4vw, 3rem))); margin-inline: auto; }
-header, footer { background: var(--panel); }
-header { border-bottom: 1px solid var(--line); }
+footer { background: var(--panel); }
+header { background: var(--background); border-bottom: 1px solid var(--line); }
 footer { border-top: 1px solid var(--line); margin-top: auto; color: var(--muted); font-size: .875rem; }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; min-height: 4.5rem; padding-block: .75rem; }
 h1 span { color: var(--cyan); }
@@ -49,7 +49,14 @@ article h3 { color: var(--cyan); }
 
 .masthead { padding-block: clamp(.65rem, 2vw, 1.15rem); text-align: center; }
 .masthead a { display: inline-block; width: min(100%, 27rem); vertical-align: top; }
-.masthead img { display: block; width: 100%; height: auto; border-radius: .45rem; }
+.masthead img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
+    linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}
 .masthead p {
   margin: .55rem auto 0;
   color: #9af6ff;
