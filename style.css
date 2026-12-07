@@ -50,8 +50,14 @@ article h3 { color: var(--cyan); }
 .masthead { padding-block: clamp(.65rem, 2vw, 1.15rem); text-align: center; }
 .masthead a { display: inline-block; width: min(100%, 27rem); vertical-align: top; }
 .masthead img { display: block; width: 100%; height: auto; border-radius: .45rem; }
-.masthead p { margin: .4rem auto 0; color: var(--muted); font: 600 clamp(.82rem, 2.6vw, 1.02rem)/1.5 var(--display); }
-.masthead p span { color: var(--cyan); }
+.masthead p {
+  margin: .55rem auto 0;
+  color: #9af6ff;
+  font: 700 clamp(.82rem, 2.6vw, 1.02rem)/1.5 var(--display);
+  text-wrap: balance;
+  text-shadow: 0 0 .22em #00e5ff80, 0 0 .65em #00bfff55;
+}
+.masthead p span { color: #e9c4ff; text-shadow: 0 0 .22em #c582ff99, 0 0 .65em #a04dff66; }
 header .bar { justify-content: center; min-height: 0; }
 .credibility { margin-top: 1.5rem; font-size: .92rem; }
 .service-details { display: flex; flex-wrap: wrap; gap: .55rem 2rem; padding-left: 1.25rem; margin-bottom: 0; color: var(--muted); }
