@@ -116,7 +116,7 @@ main section > ul:not(.service-details) > li + li { margin-top: .35rem; }
 .test-step h3 { margin: 0; line-height: 1.4; }
 .test-step > p { margin: 0; font-size: .95rem; }
 .step-number { display: inline-block; margin-right: .4rem; padding: .18rem .45rem; border: 1px solid #26737c; border-radius: .35rem; background: #102a36; color: #00e5ff; font-size: .75rem; white-space: nowrap; }
-.test-artifact { flex: 1; min-width: 0; margin: 0; padding: clamp(.75rem, 1.6vw, 1rem); background: #0b0814; border: 1px solid var(--line); border-radius: .6rem; font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.test-artifact { min-width: 0; margin: auto 0 0; padding: clamp(.75rem, 1.6vw, 1rem); background: #0b0814; border: 1px solid var(--line); border-radius: .6rem; font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .test-artifact figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem .65rem; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
 .test-artifact figcaption span { color: var(--muted); font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; }
 .artifact-details { display: grid; gap: .7rem; margin: .75rem 0 0; }
@@ -142,3 +142,11 @@ main section > ul:not(.service-details) > li + li { margin-top: .35rem; }
 .artifact-table tbody th { font-weight: 500; }
 .test-artifact .artifact-signature { margin: .75rem 0 0; color: var(--muted); font-size: .8rem; }
 @media (max-width: 50rem) { .test-showcase__steps { grid-template-columns: minmax(0, 1fr); } }
+.scoping-note { margin: .55rem 0 0; font-size: .875rem; }
+.buyer-faq details { margin-top: .65rem; background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; }
+.buyer-faq summary { padding: .75rem 1rem; color: var(--text); font-weight: 700; cursor: pointer; }
+.buyer-faq summary::marker { color: var(--cyan); }
+.buyer-faq summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: .6rem; }
+.buyer-faq details[open] summary { color: var(--cyan); border-bottom: 1px solid var(--line); }
+.buyer-faq details p { margin: .7rem 1rem 1rem; }
+.closing-cta { margin-top: 1.5rem; }
