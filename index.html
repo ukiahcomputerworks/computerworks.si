@@ -79,19 +79,19 @@
 
 <section id="process" class="section test-showcase" aria-labelledby="test-showcase-title">
   <h2 id="test-showcase-title">How the Test Works</h2>
-  <ol class="test-showcase__steps" role="list">
-    <li class="test-step">
+  <div class="test-showcase__steps">
+    <article class="test-step">
       <h3><span class="step-number">Step 1</span> Written Scope and Guardrails</h3>
       <p>We sign rules of engagement that specify the exact IPs, URLs, portals, testing window, and exclusions. After-hours testing is available.</p>
       <figure class="test-artifact">
         <figcaption><strong>Rules of Engagement</strong><span>Sample Artifact</span></figcaption>
         <dl class="artifact-details">
-          <div><dt><span class="artifact-badge is-verified">Authorized</span></dt><dd><ul class="artifact-tags" role="list"><li><code>portal.myhealth-clinic.com</code></li><li>Gateway <code>203.0.113.42</code></li><li>After hours · Sat 10 PM–Sun 2 AM</li></ul></dd></div>
+          <div><dt><span class="artifact-badge is-verified">Authorized</span></dt><dd><ul class="artifact-tags" role="list"><li><code>portal.valleyclinic.example</code></li><li>Gateway <code>203.0.113.42</code></li><li>After hours · Sat 10 PM–Sun 2 AM</li></ul></dd></div>
           <div><dt><span class="artifact-badge is-excluded">Excluded</span></dt><dd><ul class="artifact-tags exclusions" role="list"><li>No denial-of-service or stress testing</li><li>No brute-force attempts that could lock out users</li><li>No employee phishing</li></ul></dd></div>
         </dl>
       </figure>
-    </li>
-    <li class="test-step">
+    </article>
+    <article class="test-step">
       <h3><span class="step-number">Step 2</span> Controlled, Engineer-Directed Testing</h3>
       <p>Matthew directs AI-assisted checks, logs all testing activity, and gets advance approval for sensitive checks. Approved accounts let him verify what authorized roles can access inside MFA-protected portals.</p>
       <figure class="test-artifact">
@@ -103,8 +103,8 @@
         </dl>
         <ul class="artifact-tags artifact-status" role="list" aria-label="Testing controls"><li>Traffic rate-limited</li><li>Activity logged</li><li>MFA role tested</li></ul>
       </figure>
-    </li>
-    <li class="test-step">
+    </article>
+    <article class="test-step">
       <h3><span class="step-number">Step 3</span> Prioritized Report and 20-Minute Walkthrough</h3>
       <p>Findings are ranked from Critical to Low by business impact, with a plain-English summary and technical fix instructions. Matthew walks through the priorities with you live and can help apply fixes under a separate scope.</p>
       <figure class="test-artifact">
@@ -115,8 +115,8 @@
           <div><dt>IT action</dt><dd>Disable WAN HTTPS administration on the firewall. Enforce MFA for the portal role through Microsoft 365 Conditional Access.</dd></div>
         </dl>
       </figure>
-    </li>
-    <li class="test-step">
+    </article>
+    <article class="test-step">
       <h3><span class="step-number">Step 4</span> Free 30-Day Retest and Signed Attestation</h3>
       <p>Once the agreed fixes are in place, we recheck the affected systems within 30 days at no charge. The signed Retest Attestation records what we verified for insurers, boards, or auditors.</p>
       <figure class="test-artifact">
@@ -131,8 +131,8 @@
         </table>
         <p class="artifact-signature"><strong>Signed: Matthew Tollow, Lead Engineer</strong><br>Prepared for cyber insurance and audit submission.</p>
       </figure>
-    </li>
-  </ol>
+    </article>
+  </div>
 </section>
 
 <section class="panel section">
