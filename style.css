@@ -19,14 +19,39 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 .skip:focus { top: 1rem; }
 .wrap { width: min(70rem, calc(100% - clamp(1.25rem, 4vw, 3rem))); margin-inline: auto; }
 footer { background: var(--panel); }
-header { background: var(--background); border-bottom: 1px solid var(--line); }
+header { background: linear-gradient(#000 0 68%, var(--background) 100%); border-bottom: 1px solid var(--line); }
 footer { border-top: 1px solid var(--line); margin-top: auto; color: var(--muted); font-size: .875rem; }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; min-height: 4.5rem; padding-block: .75rem; }
 h1 span { color: var(--cyan); }
 nav { display: flex; gap: 1.25rem; }
 nav a { color: var(--muted); font-weight: 600; text-decoration: none; }
 nav a:hover, nav a[aria-current] { color: var(--cyan); text-decoration: underline; text-underline-offset: .4em; }
-main { padding-block: clamp(1rem, 4vw, 3rem) 3rem; }
+main {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(1rem, 4vw, 3rem) 3rem;
+}
+main::before,
+main::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: min(58rem, 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+main::before {
+  background: radial-gradient(ellipse at 32% 17%, #00e5ff0a, transparent 58%),
+    radial-gradient(ellipse at 72% 24%, #8b5cf617, transparent 65%);
+}
+main::after {
+  background-image: linear-gradient(to right, #00e5ff07 1px, transparent 1px),
+    linear-gradient(to bottom, #a78bfa07 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 70% 66% at 50% 26%, #000 20%, transparent 95%);
+}
 .hero { border: 1px solid var(--line); border-top: 2px solid var(--cyan); border-radius: 1rem; padding: clamp(.95rem, 4.5vw, 3.5rem); background: radial-gradient(ellipse at 90% 12%, #36154e 0%, transparent 68%), linear-gradient(125deg, #160d2a, #0c0918); }
 .eyebrow { color: var(--orange); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .79rem; }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 .75rem; }
