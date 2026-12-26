@@ -4,7 +4,11 @@
 .threat-hero h1 { font-size:clamp(1.45rem,1.1rem + 2.2vw,2.8rem); }
 .threat-hero .lead { max-width:72ch; font-size:clamp(.98rem,1.6vw,1.1rem); }
 .threat-hero .eyebrow { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; max-width:none; }
-.snapshot { color:var(--muted); text-transform:none; letter-spacing:0; font-weight:500; }
+/* Prominent publication/check timestamp, distinct from source snapshot date. */
+.last-updated { display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem .7rem; max-width:none; margin:0 0 1rem; padding:.65rem .85rem; border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:.45rem; background:#10091f; color:var(--text); font-size:clamp(1.05rem,2.5vw,1.3rem); font-weight:700; line-height:1.4; }
+.last-updated strong { color:var(--cyan); font-family:var(--display); font-size:clamp(.92rem,2.2vw,1.08rem); }
+.last-updated time { font-variant-numeric:tabular-nums; color:var(--text); overflow-wrap:anywhere; }
+@media (max-width:38rem) { .last-updated { flex-direction:column; align-items:flex-start; } }
 .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:1.5rem 0 .8rem; }
 .metrics > div { display:flex; flex-direction:column; gap:.25rem; padding:clamp(.75rem,2vw,1.2rem); border:1px solid var(--line); border-radius:.7rem; background:#10091f; min-width:0; }
 .metrics strong { font:700 clamp(1.5rem,4vw,2.55rem)/1.25 var(--display); color:var(--orange); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }

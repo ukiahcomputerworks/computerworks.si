@@ -144,7 +144,13 @@ async function init(){
   const response=await fetch('data.json',{cache:'no-cache'});if(!response.ok)throw Error('Data response '+response.status);data=await response.json();
   if(data.cases.length!==data.count||data.months.reduce((a,b)=>a+b,0)!==data.count||new Set(data.cases.map(c=>c.id)).size!==data.count||data.forecast.length!==6)throw Error('Data integrity check failed');
   $('metric-count').textContent=fmt(data.count);$('metric-growth').textContent=Math.round(data.growth*100)+'%';$('metric-forecast').textContent=fmt(data.forecast[5]);
-  $('snapshot').textContent=fmtDate(data.snapshot);$('snapshot').dateTime=data.snapshot;$('source-date').textContent=fmtDate(data.snapshot);$('source-date').dateTime=data.snapshot;
+  if(data.updatedAt && Number.isFinite(Date.parse(data.updatedAt))) {
+   const dt=new Date(data.updatedAt);
+   const date=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/Los_Angeles'}).format(dt);
+   const time=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles',timeZoneName:'short'}).format(dt);
+   $('last-updated').textContent=date+' at '+time;$('last-updated').dateTime=data.updatedAt;
+  }
+  $('source-date').textContent=fmtDate(data.snapshot);$('source-date').dateTime=data.snapshot;
   $('fit-note').textContent='December partial: '+fmt(data.months[11])+' reports; estimated full-month pace '+fmt(data.anchor)+'. Fitted forecast: '+data.anchor.toFixed(2)+' × exp('+data.coefficient.toFixed(4)+'t), t = months after December 2026. Only 12 monthly observations; reporting and attribution can change.';
   names.forEach((name,i)=>{const o=document.createElement('option');o.value=monthKey(i);o.textContent=name+' 2026';filter.append(o);});
   search.addEventListener('input',()=>{selectedRecord=null;$('record-detail').hidden=true;renderList();});
