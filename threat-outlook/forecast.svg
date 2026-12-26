@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" role="img" aria-labelledby="title desc">
+<title id="title">AI-enabled cyberattack disclosures: six-month outlook</title>
+<desc id="desc">1264 public case and campaign disclosure records in 2026 through December 26. Solid cyan shows reported monthly counts. Dashed amber is a single exponential model, anchored to the estimated December pace of 577 and fitted by Poisson likelihood with partial-month exposure. Fitted monthly growth is 62.0 percent. The conditional June 2027 extrapolation is 10,446 disclosures. This extrapolates reporting, not worldwide attack totals, and is not a validated six-month prediction. An inset enlarges 2026 history.</desc>
+<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#160d2a"/><stop offset="1" stop-color="#07040f"/></linearGradient>
+<radialGradient id="glow" cx=".8" cy=".18" r=".9"><stop stop-color="#603486" stop-opacity=".28"/><stop offset="1" stop-color="#130b24" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a78bfa" stroke-opacity=".035"/></pattern></defs>
+<rect x="0.00" y="0.00" width="1180.00" height="760.00" rx="22" fill="url(#panel)" stroke="none" opacity="1"/>
+<rect x="0.00" y="0.00" width="1180.00" height="760.00" rx="22" fill="url(#glow)" stroke="none" opacity="1"/>
+<rect x="0.00" y="0.00" width="1180.00" height="760.00" rx="22" fill="url(#grid)" stroke="none" opacity="1"/>
+<rect x="1.00" y="1.00" width="1178.00" height="758.00" rx="21" fill="none" stroke="#563470" opacity="1"/>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<text x="42.00" y="39.00" font-size="14" fill="#ffb447" font-weight="700" text-anchor="start" letter-spacing="2">COMPUTERWORKS.SI  /  THREAT INTELLIGENCE</text>
+<text x="42.00" y="84.00" font-size="34" fill="#fbf7ff" font-weight="700" text-anchor="start" letter-spacing="0">AI-enabled cyberattacks: six-month outlook</text>
+<text x="42.00" y="113.00" font-size="17" fill="#c5bcd4" font-weight="400" text-anchor="start" letter-spacing="0">Public case and campaign disclosures  |  January 2026 - June 2027</text>
+<rect x="42.00" y="134.00" width="350.00" height="75.00" rx="12" fill="#130b24" stroke="#563470" opacity="1"/>
+<text x="58.00" y="170.00" font-size="30" fill="#00e5ff" font-weight="700" text-anchor="start" letter-spacing="0">1,264</text>
+<text x="58.00" y="193.00" font-size="15" fill="#c5bcd4" font-weight="500" text-anchor="start" letter-spacing="0">2026 reports through Dec 26</text>
+<rect x="411.00" y="134.00" width="350.00" height="75.00" rx="12" fill="#130b24" stroke="#563470" opacity="1"/>
+<text x="427.00" y="170.00" font-size="30" fill="#ffb447" font-weight="700" text-anchor="start" letter-spacing="0">62%</text>
+<text x="427.00" y="193.00" font-size="15" fill="#c5bcd4" font-weight="500" text-anchor="start" letter-spacing="0">Fitted monthly growth rate</text>
+<rect x="780.00" y="134.00" width="350.00" height="75.00" rx="12" fill="#130b24" stroke="#563470" opacity="1"/>
+<text x="796.00" y="170.00" font-size="30" fill="#ffb447" font-weight="700" text-anchor="start" letter-spacing="0">~10.4k</text>
+<text x="796.00" y="193.00" font-size="15" fill="#c5bcd4" font-weight="500" text-anchor="start" letter-spacing="0">June 2027 if growth continues</text>
+<rect x="740.59" y="236.00" width="394.41" height="360.00" rx="8" fill="#a78bfa" stroke="none" opacity="0.055"/>
+<text x="100.00" y="231.00" font-size="13" fill="#00e5ff" font-weight="700" text-anchor="start" letter-spacing="1.05">REPORTED MONTHLY DISCLOSURES</text>
+<text x="754.59" y="231.00" font-size="13" fill="#ffb447" font-weight="700" text-anchor="start" letter-spacing="0.75">2027  /  EXPONENTIAL EXTRAPOLATION</text>
+<line x1="100.00" y1="596.00" x2="1134.00" y2="596.00" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<text x="88.00" y="601.00" font-size="14" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<line x1="100.00" y1="538.00" x2="1134.00" y2="538.00" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<text x="88.00" y="543.00" font-size="14" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">2,000</text>
+<line x1="100.00" y1="480.00" x2="1134.00" y2="480.00" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<text x="88.00" y="485.00" font-size="14" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">4,000</text>
+<line x1="100.00" y1="422.00" x2="1134.00" y2="422.00" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<text x="88.00" y="427.00" font-size="14" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">6,000</text>
+<line x1="100.00" y1="364.00" x2="1134.00" y2="364.00" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<text x="88.00" y="369.00" font-size="14" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">8,000</text>
+<line x1="100.00" y1="306.00" x2="1134.00" y2="306.00" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<text x="88.00" y="311.00" font-size="14" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">10,000</text>
+<line x1="100.00" y1="248.00" x2="1134.00" y2="248.00" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+<text x="88.00" y="253.00" font-size="14" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">12,000</text>
+<line x1="740.59" y1="238.00" x2="740.59" y2="596.00" stroke="#63457d" stroke-width="1.3" stroke-linecap="round" opacity="0.8" stroke-dasharray="3 6"/>
+<polyline points="100.00,595.68 158.24,595.54 216.47,595.30 274.71,595.57 332.94,595.10 391.18,594.93 449.41,594.52 507.65,594.67 565.88,593.42 624.12,591.79 682.35,586.87 740.59,581.96" fill="none" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100.00" cy="595.68" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="158.24" cy="595.54" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="216.47" cy="595.30" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="274.71" cy="595.57" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="332.94" cy="595.10" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="391.18" cy="594.93" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="449.41" cy="594.52" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="507.65" cy="594.67" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="565.88" cy="593.42" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="624.12" cy="591.79" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="682.35" cy="586.87" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="740.59" cy="581.96" r="4" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<line x1="740.59" y1="581.96" x2="740.59" y2="579.26" stroke="#ffb447" stroke-width="2" stroke-linecap="round" opacity="1" stroke-dasharray="3 5"/>
+<circle cx="740.59" cy="579.26" r="4" fill="#130b24" stroke="#ffb447" stroke-width="2"/>
+<polyline points="740.59,579.26 743.50,578.86 746.41,578.44 749.32,578.01 752.24,577.57 755.15,577.12 758.06,576.66 760.97,576.18 763.88,575.70 766.79,575.21 769.71,574.70 772.62,574.18 775.53,573.64 778.44,573.10 781.35,572.54 784.26,571.97 787.18,571.38 790.09,570.78 793.00,570.16 795.91,569.53 798.82,568.88 801.74,568.22 804.65,567.54 807.56,566.85 810.47,566.13 813.38,565.40 816.29,564.66 819.21,563.89 822.12,563.11 825.03,562.30 827.94,561.48 830.85,560.64 833.76,559.77 836.68,558.89 839.59,557.98 842.50,557.05 845.41,556.10 848.32,555.13 851.24,554.13 854.15,553.11 857.06,552.06 859.97,550.99 862.88,549.89 865.79,548.76 868.71,547.61 871.62,546.42 874.53,545.21 877.44,543.97 880.35,542.70 883.26,541.40 886.18,540.07 889.09,538.70 892.00,537.30 894.91,535.87 897.82,534.40 900.74,532.89 903.65,531.35 906.56,529.77 909.47,528.15 912.38,526.50 915.29,524.80 918.21,523.06 921.12,521.28 924.03,519.45 926.94,517.58 929.85,515.67 932.76,513.71 935.68,511.70 938.59,509.64 941.50,507.53 944.41,505.37 947.32,503.15 950.24,500.88 953.15,498.56 956.06,496.18 958.97,493.74 961.88,491.25 964.79,488.69 967.71,486.07 970.62,483.38 973.53,480.63 976.44,477.81 979.35,474.92 982.26,471.97 985.18,468.94 988.09,465.83 991.00,462.65 993.91,459.40 996.82,456.06 999.74,452.64 1002.65,449.14 1005.56,445.55 1008.47,441.88 1011.38,438.11 1014.29,434.26 1017.21,430.31 1020.12,426.26 1023.03,422.11 1025.94,417.86 1028.85,413.51 1031.76,409.06 1034.68,404.49 1037.59,399.81 1040.50,395.02 1043.41,390.11 1046.32,385.08 1049.24,379.93 1052.15,374.65 1055.06,369.24 1057.97,363.71 1060.88,358.03 1063.79,352.22 1066.71,346.26 1069.62,340.16 1072.53,333.91 1075.44,327.51 1078.35,320.95 1081.26,314.24 1084.18,307.35 1087.09,300.30 1090.00,293.08" fill="none" stroke="#ffb447" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 8"/>
+<circle cx="798.82" cy="568.88" r="4.0" fill="#130b24" stroke="#ffb447" stroke-width="2"/>
+<text x="791.82" y="556.88" font-size="14" fill="#ffb447" font-weight="700" text-anchor="end" letter-spacing="0">935</text>
+<circle cx="857.06" cy="552.06" r="4.0" fill="#130b24" stroke="#ffb447" stroke-width="2"/>
+<circle cx="915.29" cy="524.80" r="4.0" fill="#130b24" stroke="#ffb447" stroke-width="2"/>
+<text x="908.29" y="512.80" font-size="14" fill="#ffb447" font-weight="700" text-anchor="end" letter-spacing="0">2,455</text>
+<circle cx="973.53" cy="480.63" r="4.0" fill="#130b24" stroke="#ffb447" stroke-width="2"/>
+<circle cx="1031.76" cy="409.06" r="4.0" fill="#130b24" stroke="#ffb447" stroke-width="2"/>
+<text x="1024.76" y="397.06" font-size="14" fill="#ffb447" font-weight="700" text-anchor="end" letter-spacing="0">6,446</text>
+<circle cx="1090.00" cy="293.08" r="4.0" fill="#130b24" stroke="#ffb447" stroke-width="2"/>
+<circle cx="1090.00" cy="293.08" r="6" fill="#ffb447" stroke="none" stroke-width="1"/>
+<text x="1077.00" y="278.08" font-size="20" fill="#ffb447" font-weight="700" text-anchor="end" letter-spacing="0">10,446</text>
+<rect x="124.00" y="263.00" width="490.00" height="242.00" rx="12" fill="#10091f" stroke="#563470" opacity="1"/>
+<text x="139.00" y="286.00" font-size="12" fill="#00e5ff" font-weight="700" text-anchor="start" letter-spacing="0.7">2026 HISTORY  /  ENLARGED SCALE</text>
+<line x1="179.00" y1="469.00" x2="590.00" y2="469.00" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+<text x="171.00" y="473.00" font-size="11" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<line x1="179.00" y1="416.33" x2="590.00" y2="416.33" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+<text x="171.00" y="420.33" font-size="11" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">200</text>
+<line x1="179.00" y1="363.67" x2="590.00" y2="363.67" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+<text x="171.00" y="367.67" font-size="11" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">400</text>
+<line x1="179.00" y1="311.00" x2="590.00" y2="311.00" stroke="#63457d" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+<text x="171.00" y="315.00" font-size="11" fill="#c5bcd4" font-weight="400" text-anchor="end" letter-spacing="0">600</text>
+<polyline points="179.00,466.10 216.36,464.79 253.73,462.68 291.09,465.05 328.45,460.84 365.82,459.26 403.18,455.57 440.55,456.89 477.91,445.56 515.27,430.82 552.64,386.05 590.00,341.55" fill="none" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="179.00" cy="466.10" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="216.36" cy="464.79" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="253.73" cy="462.68" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="291.09" cy="465.05" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="328.45" cy="460.84" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="365.82" cy="459.26" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="403.18" cy="455.57" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="440.55" cy="456.89" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="477.91" cy="445.56" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="515.27" cy="430.82" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="552.64" cy="386.05" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<circle cx="590.00" cy="341.55" r="3" fill="#00e5ff" stroke="none" stroke-width="1"/>
+<text x="179.00" y="457.10" font-size="12" fill="#00e5ff" font-weight="700" text-anchor="middle" letter-spacing="0">11</text>
+<text x="365.82" y="450.26" font-size="12" fill="#00e5ff" font-weight="700" text-anchor="middle" letter-spacing="0">37</text>
+<text x="477.91" y="436.56" font-size="12" fill="#00e5ff" font-weight="700" text-anchor="middle" letter-spacing="0">89</text>
+<text x="515.27" y="421.82" font-size="12" fill="#00e5ff" font-weight="700" text-anchor="middle" letter-spacing="0">145</text>
+<text x="552.64" y="377.05" font-size="12" fill="#00e5ff" font-weight="700" text-anchor="middle" letter-spacing="0">315</text>
+<text x="583.00" y="358.55" font-size="13" fill="#00e5ff" font-weight="700" text-anchor="end" letter-spacing="0">484*</text>
+<line x1="590.00" y1="341.55" x2="590.00" y2="317.04" stroke="#ffb447" stroke-width="1.8" stroke-linecap="round" opacity="1" stroke-dasharray="3 4"/>
+<circle cx="590.00" cy="317.04" r="4" fill="#130b24" stroke="#ffb447" stroke-width="1.6"/>
+<text x="582.00" y="321.04" font-size="12" fill="#ffb447" font-weight="700" text-anchor="end" letter-spacing="0">577 pace</text>
+<text x="179.00" y="487.00" font-size="11" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Jan</text>
+<text x="365.82" y="487.00" font-size="11" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Jun</text>
+<text x="477.91" y="487.00" font-size="11" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Sep</text>
+<text x="552.64" y="487.00" font-size="11" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Nov</text>
+<text x="590.00" y="487.00" font-size="11" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Dec*</text>
+<text x="100.00" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Jan</text>
+<text x="158.24" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Feb</text>
+<text x="216.47" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Mar</text>
+<text x="274.71" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Apr</text>
+<text x="332.94" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">May</text>
+<text x="391.18" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Jun</text>
+<text x="449.41" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Jul</text>
+<text x="507.65" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Aug</text>
+<text x="565.88" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Sep</text>
+<text x="624.12" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Oct</text>
+<text x="682.35" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Nov</text>
+<text x="740.59" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Dec*</text>
+<text x="798.82" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Jan</text>
+<text x="857.06" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Feb</text>
+<text x="915.29" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Mar</text>
+<text x="973.53" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Apr</text>
+<text x="1031.76" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">May</text>
+<text x="1090.00" y="617.00" font-size="13" fill="#c5bcd4" font-weight="500" text-anchor="middle" letter-spacing="0">Jun</text>
+<text x="420.29" y="640.00" font-size="15" fill="#00e5ff" font-weight="700" text-anchor="middle" letter-spacing="0">2026</text>
+<text x="944.41" y="640.00" font-size="15" fill="#ffb447" font-weight="700" text-anchor="middle" letter-spacing="0">2027</text>
+<line x1="42.00" y1="664.00" x2="76.00" y2="664.00" stroke="#00e5ff" stroke-width="3.5" stroke-linecap="round" opacity="1"/>
+<text x="85.00" y="669.00" font-size="14" fill="#c5bcd4" font-weight="600" text-anchor="start" letter-spacing="0">Reported monthly disclosures</text>
+<line x1="350.00" y1="664.00" x2="384.00" y2="664.00" stroke="#ffb447" stroke-width="4" stroke-linecap="round" opacity="1" stroke-dasharray="10 7"/>
+<text x="394.00" y="669.00" font-size="14" fill="#c5bcd4" font-weight="600" text-anchor="start" letter-spacing="0">Single fitted forecast curve</text>
+<text x="42.00" y="697.00" font-size="14" fill="#c5bcd4" font-weight="400" text-anchor="start" letter-spacing="0">* December: 484 reported in 26 days; estimated monthly pace 577. Model: 577.08 × exp(0.4827t).</text>
+<text x="42.00" y="718.00" font-size="14" fill="#c5bcd4" font-weight="600" text-anchor="start" letter-spacing="0">Conditional extrapolation, not a validated six-month prediction or worldwide attack total.</text>
+<text x="42.00" y="739.00" font-size="13" fill="#a79ab9" font-weight="400" text-anchor="start" letter-spacing="0">Source: Frank Ully, Dec 26 snapshot (CC BY 4.0). Reporting coverage and attribution can change.</text>
+</g></svg>
