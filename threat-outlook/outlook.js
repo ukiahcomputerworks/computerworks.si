@@ -109,7 +109,7 @@ function renderList(){
   const b=document.createElement('button');b.type='button';b.className='record-button';b.setAttribute('aria-pressed','false');
   const date=document.createElement('span');date.className='record-date';date.textContent=r.date;
   const title=document.createElement('span');title.className='record-title';title.textContent=mode==='all'?r.title:r.title+' — '+r.description;
-  const meta=document.createElement('span');meta.className='record-meta';meta.textContent=mode==='all'?'Tracker AI role: '+r.role:r.evidence+' · named index, not additional count';
+  const meta=document.createElement('span');meta.className='record-meta';meta.textContent=mode==='all'?(r.role.startsWith('supplement:')?'CWU report: '+r.role.slice(12):'Tracker AI role: '+r.role):r.evidence+' · named index, not additional count';
   b.append(date,title,meta);b.addEventListener('click',()=>selectRecord(r,key,true));li.append(b);
   const source=link(r.url,'Source ↗');if(source){source.className='record-source';source.setAttribute('aria-label','Source for '+r.title);li.append(source);}
   fragment.append(li);
@@ -125,7 +125,7 @@ function recordDetails(r){
  const desc=document.createElement('span');desc.textContent=' '+(r.attackDate?'Attack/detection as reported: '+r.attackDate+'. ':'')+(r.caveat||r.description||'See the source record for attribution details.');detail.append(strong,desc);
 }
 function selectRecord(r,key,scroll){
- selectedMonth=monthIndex(rowMonth(r));selectedRecord={key,month:rowMonth(r),title:r.title,date:r.date,evidence:r.evidence||('Tracker AI role: '+r.role)};
+ selectedMonth=monthIndex(rowMonth(r));selectedRecord={key,month:rowMonth(r),title:r.title,date:r.date,evidence:r.evidence||((r.role.startsWith('supplement:')?'CWU report: '+r.role.slice(12):'Tracker AI role: '+r.role))};
  selection.textContent=selectedMonth===null?'Selected named reference: '+r.title+' (report month unavailable).':'Selected: '+r.title+' · '+monthLabel(selectedMonth)+' ('+fmt(data.months[selectedMonth])+' reports). '+(mode==='named'?'Cross-reference, not an additional count.':'');
  recordDetails(r);updateHighlight();hideTip();
  if(scroll){const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';$('chart-panel').scrollIntoView({behavior,block:'start'});}
