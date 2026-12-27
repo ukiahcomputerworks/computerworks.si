@@ -21,7 +21,7 @@ function info(i){
  if(i>=12) return {head:monthLabel(i)+' · forecast',detail:fmt(data.forecast[i-12])+' projected public disclosures if the fitted trend continues. No observed incident records for this month.'};
  const count=data.months[i], month=monthKey(i);
  const r=selectedRecord && selectedRecord.month===month?selectedRecord:null;
- let detail=fmt(count)+' public case and campaign reports'+(i===11?' through December 26; estimated monthly pace '+fmt(data.anchor)+'.':'.');
+ let detail=fmt(count)+' public case and campaign reports'+(i===11?' through December 27; estimated monthly pace '+fmt(data.anchor)+'.':'.');
  if(r) detail+=' Selected: '+r.title+' ('+r.date+'). '+(r.evidence||'');
  else {const examples=data.cases.filter(c=>c.date.startsWith(month)).slice(0,2);if(examples.length)detail+=' Recent records: '+examples.map(e=>e.title).join(' • ')+'.';}
  return {head:monthLabel(i)+' · reported',detail};
