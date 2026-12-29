@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Threat Outlook | ComputerWorks.SI</title><meta name="description" content="Explore reported AI-enabled cyberattack disclosures, the underlying incident register, and a conditional six-month forecast."><meta name="theme-color" content="#07040f">
-<link rel="canonical" href="https://computerworks.si/threat-outlook/"><link rel="stylesheet" href="../style.css?v=background-depth"><link rel="stylesheet" href="outlook.css?v=2"><script src="outlook.js?v=4" defer></script></head>
+<link rel="canonical" href="https://computerworks.si/threat-outlook/"><link rel="stylesheet" href="../style.css?v=background-depth"><link rel="stylesheet" href="outlook.css?v=3"><script src="outlook.js?v=5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap masthead"><a href="../"><img src="../computerworks-si-logo.webp" width="1910" height="823" alt="ComputerWorks.SI home"></a><p>Authorized Penetration Testing <span>for Your Business</span></p></div><div class="wrap bar"><nav aria-label="Main navigation"><a href="../">Service</a><a aria-current="page" href="./">Threat Outlook</a><a href="../contact/">Contact</a></nav></div></header>
 <main id="main" class="wrap outlook">
@@ -16,10 +16,19 @@
 <p class="metric-note">The June number is a conditional mathematical extrapolation, not a count of actual future attacks. The underlying records include attempted and suspected cases.</p>
 </section>
 <section class="section" aria-labelledby="chart-heading"><h2 id="chart-heading">The next six months</h2>
-<p>Solid cyan = reported monthly disclosures. Dashed amber = a single exponential forecast. Hover, tap or keyboard-focus a data point for details; select a historical month to explore its records.</p>
+<p>Solid cyan = reported monthly disclosures. Dashed amber = a single exponential forecast. Hover, tap or keyboard-focus a data point for details; select a historical month to explore its records. The 90-day chart below lets you select individual disclosure dates.</p>
 <div id="chart-panel" class="panel chart-panel">
   <div class="chart-wrap" id="chart-wrap"><svg id="chart" role="group" aria-label="Interactive monthly reported AI-associated cyberattack disclosures and conditional forecast"></svg>
   <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div></div>
+  <section class="daily-panel" id="daily-panel" aria-labelledby="daily-heading" hidden>
+    <h3 id="daily-heading">Last 90 days / daily disclosures</h3>
+    <p id="daily-range" class="daily-range"></p>
+    <div class="daily-controls"><button type="button" id="daily-earlier" class="minor-button">Earlier</button><label for="daily-date">Jump to date <input type="date" id="daily-date"></label><button type="button" id="daily-later" class="minor-button">Later</button></div>
+    <div class="daily-scroll" id="daily-scroll" role="region" aria-label="Scrollable 90-day disclosure chart" tabindex="0"><svg id="daily-chart" role="group" aria-label="Daily incident disclosure counts"></svg></div>
+    <p class="daily-hint">Swipe or scroll horizontally. Tap a day, then select an incident in the register.</p>
+    <p id="daily-detail" class="chart-selection" aria-live="polite">Choose a date to explore its incidents.</p>
+    <a id="daily-register" href="#register" hidden>View selected day's incidents</a>
+  </section>
   <p class="chart-selection" id="chart-selection" aria-live="polite">Select a point or a record below to connect it with the chart.</p>
   <noscript><img class="fallback-chart" src="forecast.svg" alt="Reported disclosures increase in 2026. Conditional exponential extrapolation reaches 9,787 monthly disclosures in June 2027."><p><a href="monthly-outlook.csv">Download the monthly values</a> and <a href="2026-disclosures.csv">the complete incident register</a>.</p></noscript>
 </div>
@@ -27,7 +36,7 @@
 </section>
 <section class="section" id="register" aria-labelledby="register-heading">
 <h2 id="register-heading">Reported incidents and campaigns</h2>
-<p>Every underlying source record is listed below. Click a row to highlight its disclosure month on the chart; click a chart month to show the corresponding records. A public report date may be later than the actual attack.</p>
+<p>Every underlying source record is listed below. Click a row to highlight its disclosure date (within the last 90 days) and month. Select a day or month on the charts to show the corresponding records. A public report date may be later than the actual attack.</p>
 <div class="panel register-panel">
   <div class="register-controls"><div class="view-tabs" role="group" aria-label="Register view"><button type="button" id="all-view" aria-pressed="true">All disclosures</button><button type="button" id="named-view" aria-pressed="false">Named organizations</button></div>
   <label for="record-search">Search records<input id="record-search" type="search" placeholder="Organization, incident or keyword" autocomplete="off"></label>
