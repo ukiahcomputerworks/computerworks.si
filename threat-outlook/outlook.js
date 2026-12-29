@@ -143,7 +143,17 @@ async function init(){
  try{
   const response=await fetch('data.json',{cache:'no-cache'});if(!response.ok)throw Error('Data response '+response.status);data=await response.json();
   if(data.cases.length!==data.count||data.months.reduce((a,b)=>a+b,0)!==data.count||new Set(data.cases.map(c=>c.id)).size!==data.count||data.forecast.length!==6)throw Error('Data integrity check failed');
-  $('metric-count').textContent=fmt(data.count);$('metric-growth').textContent=Math.round(data.growth*100)+'%';$('metric-forecast').textContent=fmt(data.forecast[5]);
+  $('metric-count').textContent=fmt(data.count);$('metric-forecast').textContent=fmt(data.forecast[5]);
+  const previous=data.previousUpdate;
+  if(previous && Number.isInteger(previous.count) && previous.count>=0 && Number.isFinite(Date.parse(previous.updatedAt))) {
+   const delta=data.count-previous.count, dt=new Date(previous.updatedAt);
+   const date=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Los_Angeles'}).format(dt);
+   const time=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles',timeZoneName:'short'}).format(dt);
+   $('metric-change').textContent=(delta>0?'+':'')+fmt(delta);
+   $('metric-change-label').textContent=(delta>0?'Increase':delta<0?'Decrease':'No change')+' since '+date+' at '+time;
+  } else {
+   $('metric-change').textContent='—';$('metric-change-label').textContent='Previous update unavailable';
+  }
   if(data.updatedAt && Number.isFinite(Date.parse(data.updatedAt))) {
    const dt=new Date(data.updatedAt);
    const date=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/Los_Angeles'}).format(dt);
