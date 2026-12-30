@@ -8,12 +8,12 @@ month,reported_disclosures,observed_days,december_pace_estimate,fitted_projectio
 2026-07,51,31,,,Reported
 2026-08,46,31,,,Reported
 2026-09,89,30,,,Reported
-2026-10,145,31,,,Reported
+2026-10,146,31,,,Reported
 2026-11,315,30,,,Reported
-2026-12,526,29,562,,Partial through Dec 29
-2027-01,,,,905,Conditional model extrapolation
-2027-02,,,,1457,Conditional model extrapolation
-2027-03,,,,2346,Conditional model extrapolation
-2027-04,,,,3777,Conditional model extrapolation
-2027-05,,,,6080,Conditional model extrapolation
-2027-06,,,,9787,Conditional model extrapolation
+2026-12,545,30,563,,Partial through Dec 30
+2027-01,,,,907,Conditional model extrapolation
+2027-02,,,,1460,Conditional model extrapolation
+2027-03,,,,2351,Conditional model extrapolation
+2027-04,,,,3785,Conditional model extrapolation
+2027-05,,,,6095,Conditional model extrapolation
+2027-06,,,,9814,Conditional model extrapolation
