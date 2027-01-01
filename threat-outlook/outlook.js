@@ -7,8 +7,8 @@ const filter = $('month-filter'), search = $('record-search');
 const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const fmt = n => Math.round(n).toLocaleString('en-US');
 const fmtDate = v => new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(v+'T00:00:00Z'));
-const monthKey = i => '2026-'+String(i+1).padStart(2,'0');
-const monthLabel = i => names[i%12]+' '+(i<12?'2026':'2027');
+const monthKey = i => data.monthKeys[i] || data.forecastMonths[i-data.months.length];
+const monthLabel = i => {const k=monthKey(i);return k?names[Number(k.slice(5))-1]+' '+k.slice(0,4):'';};
 const svgNS = 'http://www.w3.org/2000/svg';
 let data, mode='all', selectedMonth=null, selectedRecord=null, visible=[], width=0, coords=[], points=[], guides=[];
 let dayFilter=null, activeDay=null;
@@ -20,39 +20,39 @@ function el(tag,attrs={},parent=chart,text) { const n=document.createElementNS(s
 function text(x,y,v,attrs={},parent=chart){return el('text',{x,y,'font-size':12,...attrs},parent,v)}
 function pathOf(p){return p.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');}
 function rowMonth(r){return mode==='all'?r.date.slice(0,7):r.month;}
-function monthIndex(k){return k?Number(k.slice(5,7))-1:null;}
+function monthIndex(k){return k&&data.monthKeys.includes(k)?data.monthKeys.indexOf(k):null;}
 function link(url,label){const a=document.createElement('a');a.textContent=label;try{const u=new URL(url);if(u.protocol!=='https:')return null;a.href=u.href;}catch{return null;}a.target='_blank';a.rel='noopener noreferrer';return a;}
 function info(i){
- if(i>=12) return {head:monthLabel(i)+' · forecast',detail:fmt(data.forecast[i-12])+' projected public disclosures if the fitted trend continues. No observed incident records for this month.'};
+ if(i>=data.months.length) return {head:monthLabel(i)+' · forecast',detail:fmt(data.forecast[i-data.months.length])+' projected public disclosures if the fitted trend continues. No observed incident records for this month.'};
  const count=data.months[i], month=monthKey(i);
  const r=selectedRecord && selectedRecord.month===month?selectedRecord:null;
- let detail=fmt(count)+' public case and campaign reports'+(i===11?' through December 31; estimated monthly pace '+fmt(data.anchor)+'.':'.');
+ let detail=fmt(count)+' public case and campaign reports'+(data.monthDays[i]<data.monthTotalDays[i]?' through '+fmtDate(data.snapshot)+' (partial month, not a full-month count).':'.');
  if(r) detail+=' Selected: '+r.title+' ('+r.date+'). '+(r.evidence||'');
  else {const examples=data.cases.filter(c=>c.date.startsWith(month)).slice(0,2);if(examples.length)detail+=' Recent records: '+examples.map(e=>e.title).join(' • ')+'.';}
  return {head:monthLabel(i)+' · reported',detail};
 }
 function showTip(i,node){
  const val=info(i);tooltip.replaceChildren();
- const h=document.createElement('strong');h.textContent=val.head;if(i>=12)h.className='forecast-tooltip';
+ const h=document.createElement('strong');h.textContent=val.head;if(i>=data.months.length)h.className='forecast-tooltip';
  const t=document.createElement('span');t.textContent=val.detail;tooltip.append(h,t);tooltip.hidden=false;
  const r=wrap.getBoundingClientRect(), b=node.getBoundingClientRect(), tw=tooltip.offsetWidth,th=tooltip.offsetHeight;
  const x=Math.max(4,Math.min(r.width-tw-4,b.left-r.left+b.width/2-tw/2));
  let y=b.top-r.top-th-12;if(y<4)y=b.bottom-r.top+10;
  y=Math.max(4,Math.min(r.height-th-4,y));tooltip.style.left=x+'px';tooltip.style.top=y+'px';
- for(const li of list.children) if(i<12&&li.dataset.month===monthKey(i))li.classList.add('hover-match');
+ for(const li of list.children) if(i<data.months.length&&li.dataset.month===monthKey(i))li.classList.add('hover-match');
 }
 function hideTip(){tooltip.hidden=true;list.querySelectorAll('.hover-match').forEach(n=>n.classList.remove('hover-match'));}
 function updateHighlight(){
  dayNodes.forEach((node,day)=>{node.classList.toggle('active',day===activeDay);node.setAttribute('aria-pressed',String(day===activeDay));});
  points.forEach(p=>{const active=p.i===selectedMonth;p.node.classList.toggle('active',active);p.node.setAttribute('aria-pressed',String(active));});
  guides.forEach(g=>{const location=g.x(selectedMonth);g.node.setAttribute('x1',location??0);g.node.setAttribute('x2',location??0);g.node.style.display=location==null?'none':'';});
- for(const li of list.children){li.classList.toggle('selected',!!selectedRecord&&li.dataset.key===selectedRecord.key);li.classList.toggle('month-match',selectedMonth!==null&&selectedMonth<12&&li.dataset.month===monthKey(selectedMonth));const button=li.querySelector('.record-button');if(button)button.setAttribute('aria-pressed',String(li.classList.contains('selected')));}
+ for(const li of list.children){li.classList.toggle('selected',!!selectedRecord&&li.dataset.key===selectedRecord.key);li.classList.toggle('month-match',selectedMonth!==null&&selectedMonth<data.months.length&&li.dataset.month===monthKey(selectedMonth));const button=li.querySelector('.record-button');if(button)button.setAttribute('aria-pressed',String(li.classList.contains('selected')));}
 }
 function point(i,x,y,r=3.5,parent=chart){
  const inf=info(i), g=el('g',{class:'chart-point',tabindex:0,role:'button','aria-label':inf.head+'. '+inf.detail,'aria-pressed':'false','data-month':i},parent);
  el('title',{},g,inf.head+'. '+inf.detail);
  el('circle',{cx:x,cy:y,r:12,fill:'transparent',class:'hit'},g);
- el('circle',{cx:x,cy:y,r,fill:i<12?'var(--cyan)':'var(--orange)',stroke:i<12?'#0b0814':'var(--panel)','stroke-width':1.4,class:'dot'},g);
+ el('circle',{cx:x,cy:y,r,fill:i<data.months.length?'var(--cyan)':'var(--orange)',stroke:i<data.months.length?'#0b0814':'var(--panel)','stroke-width':1.4,class:'dot'},g);
  points.push({i,node:g});
  g.addEventListener('mouseenter',()=>showTip(i,g));g.addEventListener('mouseleave',hideTip);
  g.addEventListener('focus',()=>showTip(i,g));g.addEventListener('blur',hideTip);
@@ -64,12 +64,12 @@ function draw(){
  const W=Math.max(280,Math.floor(available));if(W===width)return;width=W;
  const small=W<670,H=small?280:378;
  chart.replaceChildren();chart.setAttribute('viewBox','0 0 '+W+' '+H);chart.setAttribute('width',W);chart.setAttribute('height',H);
- el('title',{},chart,'Reported disclosures and one exponential forecast, January 2026 to June 2027');
+ el('title',{},chart,'Reported disclosures and one exponential forecast, '+monthLabel(0)+' to '+monthLabel(data.months.length+5));
  points=[];guides=[];coords=[];
  const L=small?43:65,R=W-(small?14:30),T=38,B=small?228:315;
  const max=Math.max(1000,Math.ceil(data.forecast[5]/2000)*2000);
- const X=i=>L+(R-L)*i/17, V=v=>B-(B-T)*v/max;
- const split=X(11);
+ const last=data.months.length+5, anchor=data.anchorIndex; const X=i=>L+(R-L)*i/last, V=v=>B-(B-T)*v/max;
+ const split=X(anchor);
  el('rect',{x:split,y:T-9,width:R-split+5,height:B-T+9,rx:5,fill:'#a78bfa',opacity:'.05'});
  text(L,19,small?'REPORTED':'REPORTED MONTHLY DISCLOSURES',{class:'plot-label','font-size':small?10:12});
  text(R,19,small?'FORECAST':'EXPONENTIAL FORECAST',{class:'projection-label','font-size':small?10:12,'text-anchor':'end'});
@@ -78,15 +78,14 @@ function draw(){
  el('line',{x1:split,x2:split,y1:T-10,y2:B,stroke:'var(--line)','stroke-dasharray':'4 6'});
  const guide=el('line',{x1:0,x2:0,y1:T,y2:B,class:'select-guide',style:'display:none'});guides.push({node:guide,x:i=>i==null?null:X(i)});
  el('path',{d:pathOf(data.months.map((v,i)=>[X(i),V(v)])),class:'actual-line'});
- el('line',{x1:X(11),x2:X(11),y1:V(data.months[11]),y2:V(data.anchor),stroke:'var(--orange)','stroke-width':2,'stroke-dasharray':'3 3'});
- const f=[];for(let j=0;j<=120;j++){let t=j/20;f.push([X(11+t),V(data.anchor*Math.exp(data.coefficient*t))]);}
+
+ const f=[];for(let j=0;j<=120;j++){let t=(last-anchor)*j/120;f.push([X(anchor+t),V(data.anchor*Math.exp(data.coefficient*t))]);}
  el('path',{d:pathOf(f),class:'forecast-line'});
- const ticks=small?[0,3,6,9,11,14,17]:Array.from({length:18},(_,i)=>i);
- ticks.forEach(i=>text(X(i),B+17,names[i%12].slice(0,3)+(i===11?'*':''),{'text-anchor':'middle','font-size':small?10:12}));
- text((X(0)+X(11))/2,B+34,'2026',{'text-anchor':'middle',class:'plot-label','font-size':11});
- text((X(12)+X(17))/2,B+34,'2027',{'text-anchor':'middle',class:'projection-label','font-size':11});
+ const ticks=small?[...new Set([0,3,6,9,anchor,data.months.length+2,last])].filter(i=>i<=last):Array.from({length:last+1},(_,i)=>i);
+ ticks.forEach(i=>text(X(i),B+17,monthLabel(i).slice(0,3)+(i<data.months.length&&data.monthDays[i]<data.monthTotalDays[i]?'*':''),{'text-anchor':'middle','font-size':small?10:12}));
+ for(let i=0;i<=last;){let y=monthKey(i).slice(0,4),j=i;while(j<last&&monthKey(j+1).slice(0,4)===y)j++;text((X(i)+X(j))/2,B+34,y,{'text-anchor':'middle',class:'plot-label','font-size':11});i=j+1;}
  data.months.forEach((v,i)=>point(i,X(i),V(v),small?2.8:3.5));
- data.forecast.forEach((v,j)=>{const i=12+j;point(i,X(i),V(v),small?3.5:4);if((!small&&[0,2,4,5].includes(j))||(small&&[2,5].includes(j)))text(X(i)-5,V(v)-10,fmt(v),{'text-anchor':'end',class:'projection-label','font-size':small?11:14});});
+ data.forecast.forEach((v,j)=>{const i=data.months.length+j;point(i,X(i),V(v),small?3.5:4);if((!small&&[0,2,4,5].includes(j))||(small&&[2,5].includes(j)))text(X(i)-5,V(v)-10,fmt(v),{'text-anchor':'end',class:'projection-label','font-size':small?11:14});});
  if(!small){el('line',{x1:L,x2:L+26,y1:367,y2:367,class:'actual-line'});text(L+34,371,'Reported',{'font-size':12});el('line',{x1:L+130,x2:L+156,y1:367,y2:367,class:'forecast-line'});text(L+164,371,'Conditional forecast',{'font-size':12});}
  updateHighlight();
 }
@@ -188,16 +187,16 @@ function selectRecord(r,key,scroll){
 }
 function selectMonth(i){
  const wasDaily=!!dayFilter;clearDay();selectedMonth=i;selectedRecord=null;$('record-detail').hidden=true;
- if(i<12){filter.value=monthKey(i);search.value='';renderList();selection.textContent=monthLabel(i)+': '+fmt(data.months[i])+' reports. Corresponding records shown below.';}
- else {if(wasDaily){filter.value='';renderList();}selection.textContent=monthLabel(i)+': '+fmt(data.forecast[i-12])+' projected disclosures. Forecast only, no actual records; the historical register remains unchanged.';updateHighlight();}
+ if(i<data.months.length){filter.value=monthKey(i);search.value='';renderList();selection.textContent=monthLabel(i)+': '+fmt(data.months[i])+' reports. Corresponding records shown below.';}
+ else {if(wasDaily){filter.value='';renderList();}selection.textContent=monthLabel(i)+': '+fmt(data.forecast[i-data.months.length])+' projected disclosures. Forecast only, no actual records; the historical register remains unchanged.';updateHighlight();}
 }
 function setMode(m){clearDay();mode=m;selectedRecord=null;$('record-detail').hidden=true;$('all-view').setAttribute('aria-pressed',String(m==='all'));$('named-view').setAttribute('aria-pressed',String(m==='named'));renderList();}
 function reset(){clearDay();search.value='';filter.value='';selectedRecord=null;selectedMonth=null;$('record-detail').hidden=true;selection.textContent='Select a point or a record below to connect it with the chart.';hideTip();renderList();}
 async function init(){
  try{
   const response=await fetch('data.json',{cache:'no-cache'});if(!response.ok)throw Error('Data response '+response.status);data=await response.json();
-  if(data.cases.length!==data.count||data.months.reduce((a,b)=>a+b,0)!==data.count||new Set(data.cases.map(c=>c.id)).size!==data.count||data.forecast.length!==6)throw Error('Data integrity check failed');
-  $('metric-count').textContent=fmt(data.count);$('metric-forecast').textContent=fmt(data.forecast[5]);
+  if(data.cases.length!==data.count||data.months.reduce((a,b)=>a+b,0)!==data.count||new Set(data.cases.map(c=>c.id)).size!==data.count||data.forecast.length!==6||data.monthKeys.length!==data.months.length||data.forecastMonths.length!==6)throw Error('Data integrity check failed');
+  $('metric-count').textContent=fmt(data.count);$('metric-forecast').textContent=fmt(data.forecast[5]);$('metric-forecast').nextElementSibling.textContent=monthLabel(data.months.length+5)+' if the trend continues';
   const previous=data.previousUpdate;
   if(previous && Number.isInteger(previous.count) && previous.count>=0 && Number.isFinite(Date.parse(previous.updatedAt))) {
    const delta=data.count-previous.count, dt=new Date(previous.updatedAt);
@@ -215,8 +214,8 @@ async function init(){
    $('last-updated').textContent=date+' at '+time;$('last-updated').dateTime=data.updatedAt;
   }
   $('source-date').textContent=fmtDate(data.snapshot);$('source-date').dateTime=data.snapshot;
-  $('fit-note').textContent='December partial: '+fmt(data.months[11])+' reports; estimated full-month pace '+fmt(data.anchor)+'. Fitted forecast: '+data.anchor.toFixed(2)+' × exp('+data.coefficient.toFixed(4)+'t), t = months after December 2026. Only 12 monthly observations; reporting and attribution can change.';
-  names.forEach((name,i)=>{const o=document.createElement('option');o.value=monthKey(i);o.textContent=name+' 2026';filter.append(o);});
+  $('fit-note').textContent='Latest observed month: '+monthLabel(data.months.length-1)+', '+fmt(data.months.at(-1))+' reports through '+fmtDate(data.snapshot)+'. Fit uses '+(data.anchorIndex+1)+' completed months, anchored to '+monthLabel(data.anchorIndex)+': '+data.anchor.toFixed(2)+' x exp('+data.coefficient.toFixed(4)+'t). Partial months are not used as full counts. Reporting and attribution may change.';
+  data.monthKeys.forEach((k,i)=>{const o=document.createElement('option');o.value=k;o.textContent=monthLabel(i);filter.append(o);});
   search.addEventListener('input',()=>{selectedRecord=null;$('record-detail').hidden=true;renderList();});
   filter.addEventListener('change',()=>{clearDay();selectedMonth=monthIndex(filter.value);selectedRecord=null;$('record-detail').hidden=true;selection.textContent=selectedMonth===null?'Showing all historical records.':monthLabel(selectedMonth)+': '+fmt(data.months[selectedMonth])+' reports.';hideTip();renderList();});
   $('clear-filter').addEventListener('click',reset);$('all-view').addEventListener('click',()=>setMode('all'));$('named-view').addEventListener('click',()=>setMode('named'));
@@ -227,7 +226,7 @@ async function init(){
   draw();drawDaily();renderList();new ResizeObserver(()=>{draw();}).observe(wrap);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip();});
   window.addEventListener('scroll',()=>{if(!selectedRecord)hideTip();},{passive:true});
- }catch(e){console.error('Threat Outlook data:',e);status.textContent='Source records unavailable.';$('register-error').hidden=false;const im=document.createElement('img');im.src='forecast.svg';im.alt='Static 2026 disclosure chart and conditional six-month forecast';im.className='fallback-chart';chart.replaceWith(im);}
+ }catch(e){console.error('Threat Outlook data:',e);status.textContent='Source records unavailable.';$('register-error').hidden=false;const im=document.createElement('img');im.src='forecast.svg';im.alt='Static disclosure chart and conditional six-month forecast';im.className='fallback-chart';chart.replaceWith(im);}
 }
 init();
 })();
